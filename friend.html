@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Best Friends Forever 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Comic Sans MS';
+    overflow:hidden;
+}
+
+.box{
+    background: rgba(255,255,255,0.9);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,0.25);
+    z-index:2;
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+.love-text{
+    margin-top:15px;
+    font-size:18px;
+    color:#ff6f91;
+    font-weight:bold;
+}
+
+button{
+    padding:15px 30px;
+    margin:15px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#bbb;
+    position:absolute;
+}
+
+.fall{
+    position:absolute;
+    font-size:22px;
+    animation: fall 6s linear infinite;
+}
+
+@keyframes fall{
+    0%{top:-10%; opacity:1;}
+    100%{top:110%; opacity:0;}
+}
+
+.balloon{
+    position:absolute;
+    bottom:-10%;
+    font-size:30px;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{bottom:-10%;}
+    100%{bottom:110%;}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<div class="box">
+<h1>💖 Will You Be My Friend Forever & Ever? 💖</h1>
+
+<div class="love-text">
+🌸 Eman loves Amama very much 💕
+</div>
+
+<button class="yes" onclick="yesClick()">YES 😍</button>
+<button class="no" id="noBtn">NO 🙈</button>
+</div>
+
+<script>
+function yesClick(){
+    document.body.innerHTML = `
+    <div style="text-align:center;color:white;">
+        <h1 style="font-size:50px;">💐 Yay! Best Friends Forever 💐</h1>
+        <h2>🌸 Eman loves Amama very much 💕</h2>
+        <p style="font-size:35px;">🥹💖🌷🎈</p>
+    </div>`;
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", ()=>{
+    noBtn.style.left = Math.random()*80 + "vw";
+    noBtn.style.top = Math.random()*80 + "vh";
+});
+
+setInterval(()=>{
+    let item = document.createElement("div");
+    item.className = "fall";
+    item.innerHTML = Math.random() > 0.5 ? "💗" : "🌸";
+    item.style.left = Math.random()*100 + "vw";
+    item.style.fontSize = (20 + Math.random()*30) + "px";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),6000);
+},300);
+
+setInterval(()=>{
+    let balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerHTML = "🎈";
+    balloon.style.left = Math.random()*100 + "vw";
+    document.body.appendChild(balloon);
+    setTimeout(()=>balloon.remove(),8000);
+},800);
+</script>
+
+</body>
+</html>
