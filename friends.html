@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Best Friends Forever 💖</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background: linear-gradient(120deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Comic Sans MS';
+    overflow:hidden;
+}
+
+.box{
+    background: rgba(255,255,255,0.88);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4d6d;
+}
+
+.love-text{
+    margin-top:15px;
+    font-size:18px;
+    color:#ff6f91;
+    font-weight:bold;
+}
+
+button{
+    padding:15px 30px;
+    margin:15px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#bbb;
+}
+
+.heart{
+    position:absolute;
+    font-size:20px;
+    animation: fall 5s linear infinite;
+}
+
+@keyframes fall{
+    0%{top:-10%; opacity:1;}
+    100%{top:110%; opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h1>💖 Will You Be My Friend Forever & Ever? 💖</h1>
+
+<div class="love-text">
+🌸 Eman loves Amama very much 💕
+</div>
+
+<button class="yes" onclick="yesClick()">YES 😍</button>
+<button class="no" onclick="noClick()">NO 🙈</button>
+</div>
+
+<script>
+function yesClick(){
+    document.body.innerHTML = `
+    <div style="text-align:center;color:white;">
+        <h1 style="font-size:45px;">💐 Yay! Best Friends Forever 💐</h1>
+        <h2>🌸 Eman loves Amama very much 💕</h2>
+        <p style="font-size:30px;">🥹💖🌷🎈</p>
+    </div>`;
+}
+
+function noClick(){
+    alert("Aww 😢 Please soch lo phir 💔");
+}
+
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "💗" : "🌸";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (18 + Math.random()*30) + "px";
+    heart.style.color = "#ff4d6d";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),5000);
+},300);
+</script>
+
+</body>
+</html>
